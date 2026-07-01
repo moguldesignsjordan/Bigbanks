@@ -1,0 +1,86 @@
+/* ============================================================
+   Motion — scroll reveals (enhance an already-visible default).
+   The html.js-motion class is added by an inline script in index.html
+   ONLY when prefers-reduced-motion is NOT reduce. Without it (no JS,
+   reduced motion, or hidden tabs) every .reveal stays fully visible.
+   ============================================================ */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.js-motion .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* directional variants */
+.js-motion .reveal--left {
+  transform: translateX(-26px);
+}
+.js-motion .reveal--right {
+  transform: translateX(26px);
+}
+.js-motion .reveal--scale {
+  transform: scale(0.96);
+}
+.js-motion .reveal--left.is-visible,
+.js-motion .reveal--right.is-visible,
+.js-motion .reveal--scale.is-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .js-motion .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Slow ambient drift for hero accents (guarded) */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+.js-motion .drift {
+  animation: drift 9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none !important;
+  }
+}
+
+/* Marquee for the trust strip */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee__track {
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}

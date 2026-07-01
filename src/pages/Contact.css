@@ -1,0 +1,37 @@
+.contact-grid {
+  margin-top: var(--s-8);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s-6);
+}
+.reason-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.reason-card:hover {
+  border-color: var(--plum);
+  box-shadow: var(--shadow-sm);
+}
+.reason-card__copy {
+  color: var(--ink-soft);
+  flex: 1;
+}
+.contact-direct {
+  margin-top: var(--s-9);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  align-items: baseline;
+}
+.contact-direct a {
+  color: var(--plum);
+  font-family: var(--font-display);
+  font-weight: 600;
+}

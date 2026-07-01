@@ -1,0 +1,114 @@
+/* ============================================================
+   Big Banks Biz — Design Tokens
+   Palette: Plum #4B1F3F · Champagne Gold #D4AF37 · Charcoal #222 · White
+   Theme: light, whitespace-driven executive; plum authority, gold accent.
+   ============================================================ */
+
+:root {
+  /* --- Brand (exact from design direction) --- */
+  --plum: #4b1f3f;
+  --plum-deep: oklch(0.23 0.085 350); /* deeper plum — section fills, hover */
+  --plum-900: oklch(0.17 0.062 350);  /* near-black plum — darkest surface */
+  --plum-tint: oklch(0.96 0.022 350); /* faint plum wash on light bg */
+
+  --gold: #d4af37;
+  --gold-deep: oklch(0.70 0.135 88);  /* deeper gold — hover + AA-safe fill */
+  --gold-soft: oklch(0.92 0.05 88);   /* champagne tint */
+
+  --charcoal: #222222;
+  --white: #ffffff;
+
+  /* --- Surfaces (light, warm) --- */
+  --bg: var(--white);
+  --cream: oklch(0.965 0.016 85);     /* light champagne section tint */
+  --cream-200: oklch(0.94 0.024 85);  /* soft warm raised section */
+
+  /* --- Text --- */
+  --ink: var(--charcoal);
+  --ink-soft: oklch(0.42 0.012 350);  /* secondary on light — ~5:1 on white */
+  --ink-on-plum: oklch(0.97 0.008 350);
+  --muted-on-plum: oklch(0.80 0.024 350);
+
+  /* --- Lines --- */
+  --line: oklch(0.90 0.012 85);
+  --line-strong: oklch(0.82 0.014 85);
+  --line-plum: oklch(0.42 0.05 350);
+
+  /* --- Text-on-fill (contrast-safe pairings) --- */
+  --gold-ink: var(--plum);  /* text on a gold fill = plum (AA-safe, "gold foil" look) */
+  --plum-ink: var(--ink-on-plum);
+
+  /* --- Type families --- */
+  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* --- Type scale (fluid, ~1.25 ratio) --- */
+  --fs-display: clamp(2.6rem, 1.4rem + 4.6vw, 5rem);
+  --fs-h1: clamp(2.1rem, 1.4rem + 2.5vw, 3.4rem);
+  --fs-h2: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
+  --fs-h3: clamp(1.18rem, 1.04rem + 0.6vw, 1.5rem);
+  --fs-lead: clamp(1.1rem, 1rem + 0.4vw, 1.32rem);
+  --fs-body: 1.0625rem;
+  --fs-sm: 0.9rem;
+  --fs-xs: 0.78rem;
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.22;
+  --lh-body: 1.65;
+
+  --tracking-display: -0.022em;
+  --tracking-tight: -0.01em;
+
+  /* --- Spacing (4px base) --- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* --- Radius --- */
+  --r-pill: 999px;
+  --r-card: 18px;
+  --r-md: 12px;
+  --r-sm: 8px;
+
+  /* --- Layout --- */
+  --container: 1200px;
+  --container-wide: 1360px;
+  --measure: 68ch;
+  --gutter: clamp(20px, 5vw, 40px);
+
+  /* --- z-index scale --- */
+  --z-header: 100;
+  --z-overlay: 400;
+  --z-mobile-menu: 500;
+  --z-modal: 600;
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-quint */
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1); /* ease-out-expo-ish */
+  --dur: 0.7s;
+
+  /* --- Soft shadows (executive, warm-plum cast) --- */
+  --shadow-sm: 0 1px 2px oklch(0.25 0.04 350 / 0.06), 0 1px 3px oklch(0.25 0.04 350 / 0.05);
+  --shadow-md: 0 8px 28px -10px oklch(0.25 0.06 350 / 0.20);
+  --shadow-lg: 0 28px 64px -24px oklch(0.25 0.07 350 / 0.32);
+  --shadow-gold: 0 10px 30px -10px oklch(0.75 0.14 88 / 0.5);
+
+  /* --- Gradients --- */
+  --grad-plum: linear-gradient(150deg, var(--plum) 0%, var(--plum-900) 100%);
+  --grad-plum-deep: linear-gradient(160deg, var(--plum-deep) 0%, var(--plum-900) 70%);
+}
+
+/* Color-usage guardrails (documented, not enforced):
+   - Gold is a FILL / graphic / dark-surface text color only.
+     Gold text on white fails contrast (~2:1) — never body text on light.
+     On light surfaces, emphasis comes from plum or weight, not gold text.
+   - Gold fills always take plum ink (--gold-ink) for AA contrast.
+   - Plum fills always take near-white ink (--ink-on-plum).
+*/

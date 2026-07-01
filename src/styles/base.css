@@ -1,0 +1,313 @@
+/* ============================================================
+   Base — reset, typography, buttons, utilities
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* ---------- Headings ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+}
+h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* ---------- Focus ---------- */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--plum);
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: -120%;
+  transform: translateX(-50%);
+  z-index: var(--z-modal);
+  background: var(--plum);
+  color: var(--ink-on-plum);
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-weight: 600;
+  transition: top 0.25s var(--ease-out);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Layout utilities ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container-wide {
+  max-width: var(--container-wide);
+}
+
+.section {
+  padding-block: clamp(64px, 9vw, 128px);
+}
+.section--tight {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+.section--cream {
+  background: var(--cream);
+}
+.section--plum {
+  background: var(--grad-plum);
+  color: var(--ink-on-plum);
+}
+.section--plum-deep {
+  background: var(--grad-plum-deep);
+  color: var(--ink-on-plum);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+.measure-wide {
+  max-width: 52ch;
+}
+
+.eyebrow {
+  /* Used SPARINGLY as a single deliberate kicker, never as section grammar. */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.eyebrow--light {
+  color: var(--gold);
+}
+.eyebrow--light::before {
+  background: var(--gold);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+.section--plum .lead,
+.section--plum-deep .lead {
+  color: var(--muted-on-plum);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 1.05em 1.6em;
+  border-radius: var(--r-pill);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-out), background-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--gold {
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: var(--shadow-sm);
+}
+.btn--gold:hover {
+  background: var(--gold-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+.btn--plum {
+  background: var(--plum);
+  color: var(--plum-ink);
+}
+.btn--plum:hover {
+  background: var(--plum-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: oklch(0.5 0.02 350 / 0.32);
+}
+.btn--ghost:hover {
+  border-color: var(--plum);
+  color: var(--plum);
+}
+.btn--ghost-light {
+  background: transparent;
+  color: var(--ink-on-plum);
+  border-color: oklch(0.95 0.01 350 / 0.4);
+}
+.btn--ghost-light:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.btn--sm {
+  font-size: 0.92rem;
+  padding: 0.8em 1.2em;
+}
+.btn .arrow {
+  transition: transform 0.25s var(--ease-out);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* text link with arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--plum);
+  transition: gap 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+.link-arrow:hover {
+  color: var(--plum-deep);
+  gap: 0.65em;
+}
+.section--plum .link-arrow,
+.section--plum-deep .link-arrow {
+  color: var(--gold);
+}
+
+/* ---------- Misc ---------- */
+.divider {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+}
+.gold-rule {
+  width: 56px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 3px;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* clamp the page when mobile menu open */
+body.no-scroll {
+  overflow: hidden;
+}
